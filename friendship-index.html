@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Quiz – Fill in the Blanks</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f7f9fb;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+  }
+  h1 {
+    text-align: center;
+    color: #006699;
+  }
+  .question {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  input[type="text"] {
+    width: 200px;
+    padding: 6px;
+    margin-left: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button {
+    display: block;
+    margin: 30px auto;
+    padding: 10px 20px;
+    background-color: #006699;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #005580;
+  }
+  #result {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 20px;
+  }
+  .correct {
+    color: green;
+  }
+  .incorrect {
+    color: red;
+  }
+</style>
+</head>
+<body>
+<h1>🧩 How Some Friendships Last — Interactive Quiz</h1>
+<p>Fill in the blanks with the correct word or phrase from the TED-Ed talk by Iseult Gillespie.</p>
+
+<form id="quizForm">
+
+  <div class="question">1. Friendships can change how we see and move through the <input type="text" id="q1">.</div>
+  <div class="question">2. They can boost our academic performance, help us deal with <input type="text" id="q2">, and even improve our health.</div>
+  <div class="question">3. In a series of studies, participants had conversations with <input type="text" id="q3">.</div>
+  <div class="question">4. Across the board, participants rated their own likability much <input type="text" id="q4"> than others actually rated them.</div>
+  <div class="question">5. This tendency is called the “<input type="text" id="q5"> gap.”</div>
+  <div class="question">6. Entering conversations assuming others will like you is known as the “<input type="text" id="q6"> prophecy.”</div>
+  <div class="question">7. Psychologists identify two key features of lasting friendships: companionship and <input type="text" id="q7">.</div>
+  <div class="question">8. Companionship is the <input type="text" id="q8"> or understanding that grows between people with similar interests or values.</div>
+  <div class="question">9. Closeness means supporting each other through difficult times or sharing your thoughts and <input type="text" id="q9">.</div>
+  <div class="question">10. Even the closest friendships hit rough <input type="text" id="q10">.</div>
+  <div class="question">11. The most reliable way to deal with rifts is to talk about <input type="text" id="q11">.</div>
+  <div class="question">12. Some friendships naturally come to an <input type="text" id="q12">, while others simply change.</div>
+
+  <button type="button" onclick="checkAnswers()">Check Answers</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+const answers = {
+  q1: "world",
+  q2: "setbacks",
+  q3: "strangers",
+  q4: "lower",
+  q5: "liking",
+  q6: "acceptance",
+  q7: "closeness",
+  q8: "rapport",
+  q9: "feelings",
+  q10: "patches",
+  q11: "them",
+  q12: "end"
+};
+
+function normalize(str) {
+  return str.trim().toLowerCase();
+}
+
+function checkAnswers() {
+  let score = 0;
+  const total = Object.keys(answers).length;
+  
+  for (let key in answers) {
+    const userAnswer = normalize(document.getElementById(key).value);
+    const correctAnswer = normalize(answers[key]);
+    const input = document.getElementById(key);
+    
+    if (userAnswer === correctAnswer) {
+      input.style.borderColor = "green";
+      input.classList.add("correct");
+      input.classList.remove("incorrect");
+      score++;
+    } else {
+      input.style.borderColor = "red";
+      input.classList.add("incorrect");
+      input.classList.remove("correct");
+    }
+  }
+  
+  document.getElementById("result").innerHTML = 
+    `✅ You scored ${score} / ${total}!`;
+}
+</script>
+</body>
+</html>
